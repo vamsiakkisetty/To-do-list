@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'update.css' %}">
+    <title>Document</title>
+</head>
+<body><div class="form_up">
+        <h2>Edit your task!</h2>
+        <form method="POST"action="{% url 'update' u.id %}">
+        {% csrf_token %}
+        <label>Task tittle:</label>
+        <input type="text" name="task" value="{{ u.a|default:'' }}" required>
+        <br><br>
+        <label>Description:</label>
+        <input type="text" name="des" value="{{ u.b|default:'' }}" required>
+        <br><br>
+        <label>Dead line:</label>
+<input type="datetime-local" name="tim"
+       value="{{ u.c|date:'Y-m-d\\TH:i'|default:'' }}" required><br><br>
+        <button type="submit">Submit</button>
+        </form>
+        </div>
+</body>
+</html>
